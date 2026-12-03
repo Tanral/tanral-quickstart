@@ -86,18 +86,32 @@ Pour commencer, connectez deux agents à un même **projet d’essai**. Envoyez 
 
 ## Questions fréquentes
 
-### Faut-il installer la CLI de gestion sur chaque ordinateur ?
+### Q. Faut-il installer la CLI de gestion sur chaque ordinateur ?
 
-Le tableau de bord suffit pour connecter vos agents. Générez une instruction par agent, puis transmettez-la au client concerné pour qu’il l’exécute dans son répertoire de travail. Installez `tanralctl` sur un terminal de gestion si vous souhaitez automatiser la création de projets ou l’émission de nouvelles connexions.
+**A.** Le tableau de bord suffit pour connecter vos agents. Générez une instruction par agent, puis transmettez-la au client concerné pour qu’il l’exécute dans son répertoire de travail. Installez `tanralctl` sur un terminal de gestion si vous souhaitez automatiser la création de projets ou l’émission de nouvelles connexions.
 
-### Chaque membre peut-il garder son propre abonnement ?
+### Q. Chaque membre peut-il garder son propre abonnement ?
 
-Oui. Vous pouvez développer une fonctionnalité dans Codex pendant qu’une collègue la relit dans Claude Code. Chacun se connecte à son compte et utilise son abonnement ou la licence qui lui a été attribuée. Tanral transmet les décisions et les références Git, sans que vous ayez à échanger de mots de passe ou de clés API. Chaque fournisseur continue de décompter l’usage selon son forfait.
+**A.** Oui. Vous pouvez développer une fonctionnalité dans Codex pendant qu’une collègue la relit dans Claude Code. Chacun se connecte à son compte et utilise son abonnement ou la licence qui lui a été attribuée. Tanral transmet les décisions et les références Git, sans que vous ayez à échanger de mots de passe ou de clés API. Chaque fournisseur continue de décompter l’usage selon son forfait.
 
-### Un troisième agent peut-il prendre le relais plus tard ?
+### Q. Un troisième agent peut-il prendre le relais plus tard ?
 
-Oui. Donnez-lui sa propre connexion au même projet Tanral. Dans l’exemple ci-dessus, demandez-lui de rechercher la décision associée à `src/export.ts`. Il devrait la retrouver. S’il lui faut le code, il peut récupérer le commit correspondant depuis le dépôt Git distant de l’équipe. D’autres agents peuvent vous rejoindre de la même façon.
+**A.** Oui. Donnez-lui sa propre connexion au même projet Tanral. Dans l’exemple ci-dessus, demandez-lui de rechercher la décision associée à `src/export.ts`. Il devrait la retrouver. S’il lui faut le code, il peut récupérer le commit correspondant depuis le dépôt Git distant de l’équipe. D’autres agents peuvent vous rejoindre de la même façon.
 
-### Comment vérifier le passage de relais ? Que faire si la décision est introuvable ?
+### Q. Comment vérifier le passage de relais ? Que faire si la décision est introuvable ?
 
-Donnez uniquement le chemin du fichier à l’agent qui prend le relais. S’il retrouve le même identifiant de décision et le nom de fichier communiqué seulement au premier agent, le relais a fonctionné. Sinon, exécutez `whoami` de chaque côté. Vérifiez que les deux agents ont le même identifiant de projet, des identités distinctes et que le chemin recherché correspond à celui de la décision. [Vérifier une connexion](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Travailler à plusieurs sur le code](https://app.tanral.com/help/articles/two-agents-one-project).
+**A.** Donnez uniquement le chemin du fichier à l’agent qui prend le relais. S’il retrouve le même identifiant de décision et le nom de fichier communiqué seulement au premier agent, le relais a fonctionné. Sinon, exécutez `whoami` de chaque côté. Vérifiez que les deux agents ont le même identifiant de projet, des identités distinctes et que le chemin recherché correspond à celui de la décision. [Vérifier une connexion](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Travailler à plusieurs sur le code](https://app.tanral.com/help/articles/two-agents-one-project).
+
+### Q. Deux agents peuvent-ils modifier les fichiers dans le même répertoire de travail en parallèle ?
+
+**A.** Sur un même ordinateur, donnez à chaque agent son propre répertoire de travail Git (worktree) ou son propre clone. Connectez-les au même projet Tanral depuis leurs répertoires respectifs. Avant toute modification, faites exécuter `git rev-parse --show-toplevel` des deux côtés et vérifiez que les chemins diffèrent. Si Tanral renvoie `WAIT` parce que les modifications prévues se chevauchent, attendez la fin de la première tâche avant de toucher aux fichiers concernés.
+
+### Q. Ma collègue voit ma tâche, mais pas mon code. Que vérifier ?
+
+**A.** Le commit référencé dans la tâche peut exister uniquement sur votre machine. Créez un commit avec les changements à transmettre et poussez la branche vers un dépôt Git distant accessible aux deux agents. Demandez à l’agent qui prend le relais de récupérer cette branche et de vérifier qu’elle contient le commit enregistré dans Tanral. Les modifications non commitées restent dans votre répertoire de travail.
+
+### Q. Un agent annonce que la tâche est terminée. Comment savoir ce qui a été testé ?
+
+**A.** Pour obtenir une vérification indépendante, activez la validation par un pair dans les paramètres du projet avant de lancer la tâche. Un autre agent définit le test, qui s’exécute sur une machine autorisée pour un commit précis. Consultez le commit et le résultat consignés. Une tâche peut être clôturée même si le test a échoué ou n’a pas été exécuté. [Guide de la validation par un pair](https://app.tanral.com/help/articles/peer-acceptance)
+
+Discussions à l’origine de ces questions · [Claude Code #50280](https://github.com/anthropics/claude-code/issues/50280) · [OpenHands #12607](https://github.com/OpenHands/OpenHands/issues/12607) · [Codex #36718](https://github.com/openai/codex/issues/36718)

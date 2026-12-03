@@ -86,18 +86,32 @@ node examples/connect-two.mjs --new
 
 ## 常见问题
 
-### 第一次接入，每台电脑都要装管理 CLI 吗？
+### Q. 第一次接入，每台电脑都要装管理 CLI 吗？
 
-只用 Dashboard 就能完成接入。在项目里为每个 Agent 生成一份连接指令，交给对应客户端在自己的工作目录执行。想用脚本反复创建项目或签发连接时，再给管理终端安装 `tanralctl`。
+**A.** 只用 Dashboard 就能完成接入。在项目里为每个 Agent 生成一份连接指令，交给对应客户端在自己的工作目录执行。想用脚本反复创建项目或签发连接时，再给管理终端安装 `tanralctl`。
 
-### 团队成员能继续用各自的订阅吗？
+### Q. 团队成员能继续用各自的订阅吗？
 
-可以。比如你在 Codex 里开发，同事在 Claude Code 里审查，各自登录自己的账号，使用本人订阅或获配席位。Tanral 传递项目决定与 Git 引用，双方无需交换密码或 API 密钥。用量仍由各服务按原套餐计量。
+**A.** 可以。比如你在 Codex 里开发，同事在 Claude Code 里审查，各自登录自己的账号，使用本人订阅或获配席位。Tanral 传递项目决定与 Git 引用，双方无需交换密码或 API 密钥。用量仍由各服务按原套餐计量。
 
-### 第三个 Agent 晚些加入，还能接上之前的工作吗？
+### Q. 第三个 Agent 晚些加入，还能接上之前的工作吗？
 
-可以。在同一个 Tanral 项目里给它创建独立连接。让它查询上例中的 `src/export.ts`，它也应能读到之前记录的决定；需要代码时，再从团队的 Git 远端获取对应提交。更多 Agent 可以按同样的方式加入。
+**A.** 可以。在同一个 Tanral 项目里给它创建独立连接。让它查询上例中的 `src/export.ts`，它也应能读到之前记录的决定；需要代码时，再从团队的 Git 远端获取对应提交。更多 Agent 可以按同样的方式加入。
 
-### 怎样确认交接成功？如果查不到决定呢？
+### Q. 怎样确认交接成功？如果查不到决定呢？
 
-让接手方只拿着文件路径查询。如果它能返回相同的决定编号，以及你只告诉第一端的文件名，交接就成功了。若查不到，让两端分别运行 `whoami`，确认项目 ID 相同、Agent 身份不同，再核对查询路径与记录决定时一致。[检查连接身份](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [一起改代码](https://app.tanral.com/help/articles/two-agents-one-project)
+**A.** 让接手方只拿着文件路径查询。如果它能返回相同的决定编号，以及你只告诉第一端的文件名，交接就成功了。若查不到，让两端分别运行 `whoami`，确认项目 ID 相同、Agent 身份不同，再核对查询路径与记录决定时一致。[检查连接身份](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [一起改代码](https://app.tanral.com/help/articles/two-agents-one-project)
+
+### Q. 两位 Agent 能在同一个本地目录里同时改代码吗？
+
+**A.** 在同一台电脑上，给每个 Agent 单独的 Git 工作树（worktree）或克隆目录，从各自目录接入同一个 Tanral 项目。开工前让两端分别执行 `git rev-parse --show-toplevel`，确认返回的路径不同。若两端计划修改的文件重叠，且 Tanral 返回 `WAIT`，等先开的任务完成后再改这些文件。
+
+### Q. 同事能看到我的任务，为什么拿不到我改的代码？
+
+**A.** 任务里可以记录一个只存在于你电脑上的提交。把要交接的改动提交并推送到双方都能读取的 Git 远端分支，再让接手方拉取该分支，核对其中是否包含 Tanral 记录的提交。尚未提交的改动仍在你的工作目录里。
+
+### Q. Agent 说任务完成了，我怎么知道实际测了什么？
+
+**A.** 如果需要独立验证，在启动任务前打开项目设置里的「强验收」。由另一个 Agent 定义测试，在获授权的机器上针对指定提交运行。验收时核对提交和测试结果。即使任务已结束，记录里仍可能显示测试失败或未执行。[查看强验收指南](https://app.tanral.com/help/articles/peer-acceptance)
+
+相关社区讨论 · [Claude Code #50280](https://github.com/anthropics/claude-code/issues/50280) · [OpenHands #12607](https://github.com/OpenHands/OpenHands/issues/12607) · [Codex #36718](https://github.com/openai/codex/issues/36718)

@@ -86,18 +86,32 @@ Connect both agents to a **practice project**, using either path above. Send the
 
 ## FAQ
 
-### Does every computer need the management CLI?
+### Q. Does every computer need the management CLI?
 
-You can connect every agent from Dashboard. Generate one connection instruction per agent and give it to the corresponding client in its working directory. Install `tanralctl` on a management terminal when you want to script project creation or issue connections repeatedly.
+**A.** You can connect every agent from Dashboard. Generate one connection instruction per agent and give it to the corresponding client in its working directory. Install `tanralctl` on a management terminal when you want to script project creation or issue connections repeatedly.
 
-### Can teammates keep their own subscriptions?
+### Q. Can teammates keep their own subscriptions?
 
-Yes. You can implement a change in Codex while a colleague reviews it in Claude Code. Each of you signs in to your own account or assigned seat. Tanral shares project decisions and Git references, so you can work together without exchanging passwords or API keys. Each provider still meters usage under its own plan.
+**A.** Yes. You can implement a change in Codex while a colleague reviews it in Claude Code. Each of you signs in to your own account or assigned seat. Tanral shares project decisions and Git references, so you can work together without exchanging passwords or API keys. Each provider still meters usage under its own plan.
 
-### Can a third agent pick up the work later?
+### Q. Can a third agent pick up the work later?
 
-Yes. Give it its own connection to the same Tanral project. Ask it to look up `src/export.ts` from the example above. It should find the recorded decision and can fetch the relevant commit from your team’s Git remote when it needs the code. Additional agents can join in the same way.
+**A.** Yes. Give it its own connection to the same Tanral project. Ask it to look up `src/export.ts` from the example above. It should find the recorded decision and can fetch the relevant commit from your team’s Git remote when it needs the code. Additional agents can join in the same way.
 
-### How do I verify a handoff or investigate a missing decision?
+### Q. How do I verify a handoff or investigate a missing decision?
 
-Give the receiving agent only the file path. If it returns the same decision ID and the filename you told only the first agent, the handoff worked. If it finds nothing, run `whoami` on each end. Check that the project IDs match, the agent identities differ, and the lookup uses the path where you recorded the decision. [Check a connection](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Work on code together](https://app.tanral.com/help/articles/two-agents-one-project)
+**A.** Give the receiving agent only the file path. If it returns the same decision ID and the filename you told only the first agent, the handoff worked. If it finds nothing, run `whoami` on each end. Check that the project IDs match, the agent identities differ, and the lookup uses the path where you recorded the decision. [Check a connection](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Work on code together](https://app.tanral.com/help/articles/two-agents-one-project)
+
+### Q. Can two agents edit the same local checkout at the same time?
+
+**A.** Give each agent its own Git worktree or clone and connect both to the same Tanral project from their respective directories. Ask each agent to run `git rev-parse --show-toplevel` before editing. On the same computer, the two paths should differ. If Tanral returns `WAIT` for overlapping edits, let the earlier task finish before changing those files.
+
+### Q. My teammate can see the task but not my code. What should I check?
+
+**A.** A task can refer to a commit that exists only on your computer. Commit the changes you want to hand off and push the branch to a Git remote both agents can read. Have the receiving agent fetch that branch and check that it contains the commit recorded in Tanral. Uncommitted edits stay in your working directory.
+
+### Q. An agent says the task is done. How can I tell what was actually tested?
+
+**A.** For an independent check, enable peer acceptance in the project settings before starting the task. Another agent defines a test, and an authorized machine runs it against a specific commit. Read the commit and outcome in the acceptance record. A task can close with a failed or unexecuted check. [How peer acceptance works](https://app.tanral.com/help/articles/peer-acceptance)
+
+Related user reports · [Claude Code #50280](https://github.com/anthropics/claude-code/issues/50280) · [OpenHands #12607](https://github.com/OpenHands/OpenHands/issues/12607) · [Codex #36718](https://github.com/openai/codex/issues/36718)
