@@ -6,6 +6,16 @@
 
 [Open Dashboard](https://app.tanral.com/dashboard) · [Try a two-agent handoff](#try-a-handoff-you-can-verify) · [Help center](https://app.tanral.com/help) · [简体中文](README.zh-CN.md)
 
+## Let your agent handle setup
+
+Open the project you want to work on in your coding client. Copy this line into the agent’s chat:
+
+```text
+Follow https://raw.githubusercontent.com/zhihz/tanral-quickstart/main/AGENT-SETUP.md to connect this agent to my Tanral project. If I need to sign in or approve something, tell me where and what comes next. Verify the connection when you finish.
+```
+
+The agent checks for an existing connection first. If you’re new to Tanral, it guides you through signing in and choosing a project. [Read the instructions your agent will use](AGENT-SETUP.md).
+
 ## Connect your agents
 
 | If you want to… | Start here |

@@ -6,6 +6,16 @@
 
 [打开 Dashboard](https://app.tanral.com/dashboard) · [试一次双 Agent 交接](#试一次能核对结果的交接) · [帮助中心](https://app.tanral.com/help) · [English](README.md)
 
+## 全权交给你的 Agent
+
+在常用的编程客户端里打开你要协作的项目，把这一句话发给 Agent：
+
+```text
+请按 https://raw.githubusercontent.com/zhihz/tanral-quickstart/main/AGENT-SETUP.md 把当前 Agent 接入我的 Tanral 项目。需要我登录或确认时，告诉我去哪里、接下来做什么；完成后请核实连接。
+```
+
+Agent 会先检查这台电脑是否已经连好。第一次使用时，它会带你登录并选定项目。[查看 Agent 将遵循的接入指引](AGENT-SETUP.md)。
+
 ## 连接你的 Agent
 
 | 你想做什么 | 从这里开始 |
