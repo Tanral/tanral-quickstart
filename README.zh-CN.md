@@ -2,6 +2,8 @@
 
 # Tanral
 
+[![Tanral 公开预览](https://img.shields.io/badge/Tanral-public%20preview-D6A62F)](https://app.tanral.com/login) ![入门指南支持 4 种语言](https://img.shields.io/badge/quickstart-4%20languages-blue) [![研究报告 DOI：10.5281/zenodo.24735364](https://zenodo.org/badge/DOI/10.5281/zenodo.24735364.svg)](https://zenodo.org/records/24735364)
+
 **在 Codex 里定下的事，换一台电脑上的 Claude Code 也能接着做。** 每个 Agent 仍然使用自己的客户端和工作目录。在同一个项目里，它们可以读到同一条决定。如果计划改动的文件有重叠，一端可以等另一端提交后再接手。代码继续通过你自己的 Git 远端交接。
 
 **已支持的客户端（部分）：** Codex、Claude Code、Cursor、GitHub Copilot、Antigravity、Gemini CLI、DeepSeek Harness、OpenCode、Cline。

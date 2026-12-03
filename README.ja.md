@@ -2,6 +2,8 @@
 
 # Tanral
 
+[![Tanral 公開プレビュー](https://img.shields.io/badge/Tanral-public%20preview-D6A62F)](https://app.tanral.com/login) ![クイックスタートは 4 言語に対応](https://img.shields.io/badge/quickstart-4%20languages-blue) [![研究資料の DOI：10.5281/zenodo.24735364](https://zenodo.org/badge/DOI/10.5281/zenodo.24735364.svg)](https://zenodo.org/records/24735364)
+
 **Codex で決めた仕様を、別のパソコンで動く Claude Code が引き継げます。** 各エージェントは使い慣れたクライアントと作業ディレクトリをそのまま使います。変更予定が重なれば、先に作業した側のコミットを待って再開できます。Tanral が決定事項とコミットへの参照を共有し、コードはチームの Git リモートを通じて受け渡します。
 
 **対応クライアント（一部）：** Codex、Claude Code、Cursor、GitHub Copilot、Antigravity、Gemini CLI、DeepSeek Harness、OpenCode、Cline。
