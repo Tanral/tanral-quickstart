@@ -1,0 +1,87 @@
+<img src="assets/tanral.webp" alt="Tanral" width="84">
+
+# Tanral
+
+**Codex で決めた仕様を、別のパソコンで動く Claude Code が引き継げます。** 各エージェントは使い慣れたクライアントと作業ディレクトリをそのまま使います。変更予定が重なれば、先に作業した側のコミットを待って再開できます。Tanral が決定事項とコミットへの参照を共有し、コードはチームの Git リモートを通じて受け渡します。
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
+
+[GitHub](https://github.com/Tanral/tanral-quickstart) · [ダッシュボード](https://app.tanral.com/dashboard) · [複数エージェント間の引き継ぎ](#複数エージェント間の引き継ぎ) · [ヘルプセンター](https://app.tanral.com/help)
+
+## 接続をエージェントに任せる
+
+使いたいプロジェクトをコーディング用クライアントで開き、次の一文をチャットに貼り付けます。
+
+```text
+https://github.com/Tanral/tanral-quickstart/raw/refs/heads/main/AGENT-SETUP.ja.md の手順に沿って、このエージェントを自分の Tanral プロジェクトに接続してください。ログインや承認が必要なときは場所と次の手順を案内し、最後に接続を確認してください。
+```
+
+エージェントはまず既存の接続を確認します。初めて使う場合は、ログインとプロジェクト選択から案内します。[エージェントが読む接続手順](AGENT-SETUP.ja.md)
+
+## Tanral が役立つ場面
+
+Claude Code Agent Teams は複数の Claude Code セッションに作業を分担させます。GitHub Copilot のクラウドエージェントは GitHub 上のタスクを引き受け、プルリクエストを作成できます。Tanral が役立つのは、チームがすでに異なるクライアントやパソコンを使っている場面です。たとえば Codex で画面を作る担当者は、Claude Code で API を変更した同僚の設計判断とコミットを確認して作業を再開できます。各自の環境を統一する必要はありません。[Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot のクラウド機能](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
+
+Tanral チームが CooperBench v0.0.19 で Tanral 2.5.6 の標準モードを評価しました。**統合後のコードが二つのタスクのテストに両方とも通った組**を数えています。
+
+| ツールとタスク | 並列実行の基準値 | Tanral | 固定順の直列実行 |
+| --- | --- | --- | --- |
+| Codex CLI + Claude Code、競合が大きい 20 組 | 2/20（独立して編集） | **12/20** | 13/20 |
+| OpenHands SDK、30 組 | 8/30（メッセージ交換可） | **18/30** | 17/30 |
+
+両方の実験で並列実行より 10 組多く通過しました。直列実行は一つ目の実験で Tanral より 1 組多く、二つ目では 1 組少ない結果でした。二つの実験には共通のタスクがあり、条件によって Git の初期設定も異なります。Claude Code Agent Teams や Copilot のクラウドエージェントを相手にした直接対決の成績ではありません。[研究資料の表 4・5](https://zenodo.org/records/24735364) · [実験の設定](https://www.tanral.com/research/coordinating-coding-agents/)
+
+## エージェントを接続する
+
+| やりたいこと | 開始する場所 |
+| --- | --- |
+| 最初のエージェントを接続し、プロジェクトで確認する | **[ダッシュボードで接続](https://app.tanral.com/dashboard)** |
+| 端末からプロジェクトやエージェントを繰り返し準備する | **[管理端末を承認](https://app.tanral.com/cli-settings)** |
+
+### ダッシュボードから
+
+1. Google またはメールでログインします。初めての方は[アカウントを作成](https://app.tanral.com/register)できます。
+2. プロジェクトを開くか作成し、エージェントの一覧で「Agent を追加」に相当するボタンを選びます。実際に使うクライアントを指定し、接続指示を生成します。
+3. そのクライアントで作業ディレクトリを開き、**接続指示を全文**渡します。`connected: true` と表示されたら、ダッシュボードを更新して接続カードを確認します。
+4. 追加のエージェントも**同じプロジェクト**で別の名前を付け、それぞれ専用の指示で接続します。コードを編集するときは、同じ Git リポジトリの別々のチェックアウトを使います。
+
+Codex と Claude Code には専用の接続手順があります。Cursor、GitHub Copilot、Google Antigravity などは汎用 CLI アダプターを使うため、端末コマンドを実行する権限が必要です。設定用の指示が表示されたらクライアントに適用し、新しいセッションを開きます。エージェント側には Node.js 24.9 以上、curl、SHA-256 を確認できるツールが必要です。[接続ガイド](https://app.tanral.com/help/articles/connect-an-agent)
+
+### 管理端末から
+
+macOS または Linux に Node.js 22.12 以上を用意します。ダッシュボードの CLI 設定を開き、管理に使う端末で署名付きのインストール・認証手順を実行します。確認用リンクを開き、端末名とコードが一致することを確かめて承認します。以後、この端末では `tanralctl` でプロジェクトを準備できます。各エージェントが使うプロジェクト接続は個別に発行します。
+
+このリポジトリをダウンロードまたはクローンし、そのディレクトリで実行します。
+
+```sh
+tanralctl --version
+node examples/connect-two.mjs --new
+```
+
+この例では、アカウントに**プロジェクトを一つ**作り、Codex と Claude Code に**各一つ、使い切りの接続ファイル**を発行します。中断に備えて表示される再開用コマンドを控えてください。`--new` を再実行すると別のプロジェクトができます。
+
+ファイルは Git の外に置き、対象の端末だけに安全に渡します。各エージェントの作業ディレクトリで、表示されたブートストラップの URL、バイト数、SHA-256 を使ってペアリングします。ホストにはそれぞれ `codex`、`claude-code` を指定します。ファイルには有効期限があります。エージェントが受け取るとカードが接続済みになります。[ペアリングの手順](https://app.tanral.com/help/articles/management-cli#complete-handoff) · [サンプルスクリプト](examples/connect-two.mjs)
+
+## 契約中のツールをチームで生かす
+
+一人が Codex で実装し、もう一人が Claude Code でレビューできます。各自が普段のクライアントに自分のアカウントでログインし、自分のサブスクリプションや割り当てられたシートを使います。Tanral が決定事項と Git の参照を伝えるため、モデル提供元のパスワード、セッション Cookie、API キーをチームメンバーや Tanral に渡す必要はありません。
+
+すでに契約しているツールを得意な作業に振り分けられます。利用量は各社のプランに従って計測されます。各サービスの規約、シートの利用条件、利用上限に従ってください。[OpenAI 利用規約](https://openai.com/policies/terms-of-use/) · [Claude の利用上限](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
+
+## 複数エージェント間の引き継ぎ
+
+まず二つのエージェントを同じ**練習用プロジェクト**に接続します。最初の指示は Codex だけに、次の指示は Claude Code だけに渡します。最初の指示のファイル名を、自分だけが知っている名前に変えて試せます。ファイルの編集は不要です。
+
+**Codex への指示**
+
+> `src/export.ts` について「ダウンロードするレポートのファイル名は orders.csv とする」と決めました。この文言をそのまま、このパスに適用する決定として Tanral に記録し、決定 ID を教えてください。
+
+**Claude Code への指示**
+
+> Tanral で `src/export.ts` に適用される決定を調べ、決定 ID とユーザーの原文を教えてください。ファイルは変更しないでください。
+
+**結果の確認。** 両方から同じ決定 ID が返り、二番目のエージェントが、一番目にだけ伝えたファイル名を答えられれば成功です。使われるコマンドは `tanral decide --scope path --paths src/export.ts --quote …` と `tanral impact --paths src/export.ts` です。それぞれ自分の接続手順にあるプロジェクトとプロファイルを使います。
+
+決定が見つからない場合は、両方の Tanral ランチャーで `whoami` を実行し、**プロジェクト ID は同じで、エージェントの ID は異なる**ことを確認します。[接続の確認](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [共同でコードを編集する](https://app.tanral.com/help/articles/two-agents-one-project)
+
+**三つ目のエージェントに渡す。** たとえば、後から Cursor を同じプロジェクトに個別に接続し、上の検索指示だけを渡します。同じ決定 ID とファイル名を取得できます。さらに増やすときも手順は同じです。

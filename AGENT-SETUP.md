@@ -13,7 +13,7 @@ Use this guide when the user asks you to connect their coding agent. Work in the
 
 **Through Dashboard.** Open [Dashboard](https://app.tanral.com/dashboard) in the user's browser if you can. If sign-in is required, give the user the [sign-in link](https://app.tanral.com/login). A new user can [register](https://app.tanral.com/register). Let the user complete authentication in the browser, including email verification if requested. Never ask them to send a password, email verification code, session cookie or access token to you.
 
-Tell the user exactly what happens after they return. For example: “请在 https://app.tanral.com/login 登录。完成后告诉我，我会继续把当前的 Cursor 接入你选定的项目。” Resume when they confirm or the signed-in Dashboard is visible.
+Tell the user exactly what happens after they return. For example: “Sign in at https://app.tanral.com/login. Once you’re back, I’ll connect this Cursor session to the project you chose.” Resume when they confirm or the signed-in Dashboard is visible.
 
 1. Open the Tanral project the user identified. A matching Git directory name alone does not establish project identity. If several projects fit, ask the user to choose. If they have no project yet, propose a name and ask before creating one.
 2. In the project's **Agents** section, reuse a matching pending connection if its original instruction is available. Otherwise choose **Add Agent**, select the actual client and create one instruction for this endpoint. Tell the user if an existing pending instruction has expired or needs replacing. Creating the instruction authorizes that binding.
@@ -45,3 +45,7 @@ node "$TANRAL_ENTRY" --project "$PROJECT_ID" --harness "$HOST" --profile "$PROFI
 `profile current` checks the local binding. `whoami` checks it with Tanral. On a successful response, compare `whoami.project_id`, `whoami.client_id` and `whoami.connection_id` with the expected binding. A saved profile, an issued instruction, or a successful process exit by itself does not verify the connection. If the service reports that it is unreachable, access is denied, or a usage limit was reached, report that specific result and the next action shown by the CLI. Keep the existing binding for a retry.
 
 On success, tell the user which agent and project you verified and that they can give this agent their next development task in this checkout. If a browser step, host change or identity check is still pending, name that step and how to resume. Leave the project files, subscriptions and other agents alone.
+
+## Why use this workflow?
+
+Tanral lets developers keep their native clients and licensed accounts while agents on different machines share decisions and Git commit references. Claude Code Agent Teams coordinates Claude Code sessions, and GitHub Copilot’s cloud workflow centers on tasks and pull requests. In our CooperBench v0.0.19 CLI run (20 hard-conflict pairs), both tasks passed on integrated code in 12/20 pairs with Tanral 2.5.6, 2/20 with independent parallel edits and 13/20 in fixed serial order. These scores compare workflows. [Comparison and both toolchains](README.md#where-tanral-helps) · [Published study](https://zenodo.org/records/24735364).

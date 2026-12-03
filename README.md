@@ -4,17 +4,32 @@
 
 **Let your coding agents work together across clients and computers.** Set a rule in Codex and pick it up in Claude Code. When their planned edits overlap, one agent can wait for the other’s commit before continuing. Tanral shares decisions and commit references. Your code travels through your existing Git remote.
 
-[Open Dashboard](https://app.tanral.com/dashboard) · [Try a two-agent handoff](#try-a-handoff-you-can-verify) · [Help center](https://app.tanral.com/help) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
+
+[GitHub](https://github.com/Tanral/tanral-quickstart) · [Open Dashboard](https://app.tanral.com/dashboard) · [Multi-agent handoffs](#multi-agent-handoffs) · [Help center](https://app.tanral.com/help)
 
 ## Let your agent handle setup
 
 Open the project you want to work on in your coding client. Copy this line into the agent’s chat:
 
 ```text
-Follow https://raw.githubusercontent.com/zhihz/tanral-quickstart/main/AGENT-SETUP.md to connect this agent to my Tanral project. If I need to sign in or approve something, tell me where and what comes next. Verify the connection when you finish.
+Follow https://github.com/Tanral/tanral-quickstart/raw/refs/heads/main/AGENT-SETUP.md to connect this agent to my Tanral project. If I need to sign in or approve something, tell me where and what comes next. Verify the connection when you finish.
 ```
 
 The agent checks for an existing connection first. If you’re new to Tanral, it guides you through signing in and choosing a project. [Read the instructions your agent will use](AGENT-SETUP.md).
+
+## Where Tanral helps
+
+Claude Code Agent Teams coordinates sessions within Claude Code. GitHub Copilot’s cloud agent works from a GitHub task toward a pull request. Tanral fits a team that already works across clients and computers. If a Codex change depends on a colleague’s Claude Code task, the waiting agent can retrieve the design decision and the exact Git commit to build on. Both developers keep their own tools and checkouts. [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot in the cloud](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
+
+In the Tanral team’s CooperBench v0.0.19 runs, a pair passed only when **both tasks passed on the integrated code**. The numbers below compare coordination workflows using Tanral 2.5.6 in its default mode.
+
+| Toolchain | Parallel baseline | Tanral | Fixed serial order |
+| --- | --- | --- | --- |
+| Codex CLI + Claude Code, 20 hard-conflict pairs | 2/20 (independent edits) | **12/20** | 13/20 |
+| OpenHands SDK, 30 pairs | 8/30 (agents could message each other) | **18/30** | 17/30 |
+
+Tanral improved on the parallel baseline in both runs. Serial execution scored one pair higher in the CLI run and one lower in OpenHands. The groups share tasks and used different Git setups across conditions. Claude Code Agent Teams and Copilot’s cloud agent were not benchmark opponents. [Study, tables 4–5](https://zenodo.org/records/24735364) · [Experiment design](https://www.tanral.com/research/coordinating-coding-agents/)
 
 ## Connect your agents
 
@@ -28,7 +43,7 @@ The agent checks for an existing connection first. If you’re new to Tanral, it
 1. Sign in with Google or email. New users can [create an account](https://app.tanral.com/register).
 2. Open or create a project. Under **Agents**, choose **Add Agent**, select the client you actually use, and generate its connection instructions.
 3. Open your working directory in that client and give it the **entire instruction**. Wait for `connected: true`, then refresh the agent card in Dashboard.
-4. For a second agent, open the **same Tanral project**, give the new connection a different name, and repeat with a fresh instruction. For code collaboration use separate checkouts of the same Git repository.
+4. For each additional agent, open the **same Tanral project**, give the new connection a different name, and repeat with a fresh instruction. For code collaboration use separate checkouts of the same Git repository.
 
 Codex and Claude Code have dedicated setup. Cursor, GitHub Copilot and Google Antigravity are examples that use the generic CLI adapter and need permission to run terminal commands. If setup returns a guidance block, apply it in that client and start a fresh session. Agent machines need Node.js 24.9 or newer, curl and a SHA-256 tool. [Connection guide](https://app.tanral.com/help/articles/connect-an-agent)
 
@@ -47,7 +62,13 @@ This creates **one project** and issues **two single-use handoff files**, one fo
 
 Transfer each file privately to its intended machine and keep it outside Git. From that agent’s working directory, follow the signed pairing steps using the printed bootstrap URL, byte count and SHA-256. Use `codex` or `claude-code` as the corresponding host. Each file shows its expiry. The card becomes connected once the agent claims it. [Complete pairing](https://app.tanral.com/help/articles/management-cli#complete-handoff) · [Read the example script](examples/connect-two.mjs)
 
-## Try a handoff you can verify
+## Put your existing subscriptions to work
+
+One developer can implement a change in Codex while another reviews it in Claude Code. Each person signs in to their own client with their own account or assigned seat. Tanral shares the project decision and Git reference. Nobody needs to give a teammate or Tanral their model-provider password, session cookie or API key.
+
+This lets the team make better use of subscriptions it already pays for. Each provider still meters usage under its own plan and applies its own limits and terms. Use only the accounts and seats you’re authorized to use. [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) · [Claude usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
+
+## Multi-agent handoffs
 
 Connect both agents to a **practice project**, using either path above. Send the first message only to Codex and the second only to Claude Code. You can change the filename in the first message to something only you know. Neither prompt requires editing a file.
 
@@ -62,3 +83,5 @@ Connect both agents to a **practice project**, using either path above. Send the
 **Check the result.** Both sessions should report the same decision ID, and the second should return the filename you gave only to the first. The underlying commands are `tanral decide --scope path --paths src/export.ts --quote …` and `tanral impact --paths src/export.ts`. Each agent uses the project and profile from its own connection instructions.
 
 If the second agent sees no decision, ask both to run `whoami` via their Tanral launcher. Check that their **project IDs match** and their **agent identities differ**. [Check a connection](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Work on code together](https://app.tanral.com/help/articles/two-agents-one-project)
+
+**Add a third agent.** Connect another client, such as Cursor, to the same project with its own connection. Give it only the lookup prompt above. It should retrieve the same decision ID and filename, even if it joins later. Repeat for each additional agent.
