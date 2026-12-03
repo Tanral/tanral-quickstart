@@ -4,6 +4,8 @@
 
 **Let your coding agents work together across clients and computers.** Set a rule in Codex and pick it up in Claude Code. When their planned edits overlap, one agent can wait for the other’s commit before continuing. Tanral shares decisions and commit references. Your code travels through your existing Git remote.
 
+**Supported clients include** Codex, Claude Code, Cursor, GitHub Copilot, Antigravity, Gemini CLI, DeepSeek Harness, OpenCode, and Cline.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
 [GitHub](https://github.com/Tanral/tanral-quickstart) · [Open Dashboard](https://app.tanral.com/dashboard) · [Multi-agent handoffs](#multi-agent-handoffs) · [Help center](https://app.tanral.com/help)

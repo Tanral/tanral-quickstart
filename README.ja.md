@@ -4,6 +4,8 @@
 
 **Codex で決めた仕様を、別のパソコンで動く Claude Code が引き継げます。** 各エージェントは使い慣れたクライアントと作業ディレクトリをそのまま使います。変更予定が重なれば、先に作業した側のコミットを待って再開できます。Tanral が決定事項とコミットへの参照を共有し、コードはチームの Git リモートを通じて受け渡します。
 
+**対応クライアント（一部）：** Codex、Claude Code、Cursor、GitHub Copilot、Antigravity、Gemini CLI、DeepSeek Harness、OpenCode、Cline。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
 [GitHub](https://github.com/Tanral/tanral-quickstart) · [ダッシュボード](https://app.tanral.com/dashboard) · [複数エージェント間の引き継ぎ](#複数エージェント間の引き継ぎ) · [ヘルプセンター](https://app.tanral.com/help)

@@ -4,6 +4,8 @@
 
 **Prenez une décision dans Codex et retrouvez-la dans Claude Code, même sur un autre ordinateur.** Chaque agent garde son client et son répertoire de travail. Si deux modifications prévues se recoupent, un agent peut attendre le commit de l’autre avant de reprendre. Tanral transmet les décisions et les références de commits. Le code transite par votre dépôt Git distant habituel.
 
+**Parmi les clients pris en charge** figurent Codex, Claude Code, Cursor, GitHub Copilot, Antigravity, Gemini CLI, DeepSeek Harness, OpenCode et Cline.
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
 [GitHub](https://github.com/Tanral/tanral-quickstart) · [Tableau de bord](https://app.tanral.com/dashboard) · [Passage de relais entre plusieurs agents](#passage-de-relais-entre-plusieurs-agents) · [Centre d’aide](https://app.tanral.com/help)

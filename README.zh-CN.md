@@ -4,6 +4,8 @@
 
 **在 Codex 里定下的事，换一台电脑上的 Claude Code 也能接着做。** 每个 Agent 仍然使用自己的客户端和工作目录。在同一个项目里，它们可以读到同一条决定。如果计划改动的文件有重叠，一端可以等另一端提交后再接手。代码继续通过你自己的 Git 远端交接。
 
+**已支持的客户端（部分）：** Codex、Claude Code、Cursor、GitHub Copilot、Antigravity、Gemini CLI、DeepSeek Harness、OpenCode、Cline。
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
 [GitHub](https://github.com/Tanral/tanral-quickstart) · [打开 Dashboard](https://app.tanral.com/dashboard) · [多 Agent 交接](#多-agent-交接) · [帮助中心](https://app.tanral.com/help)
