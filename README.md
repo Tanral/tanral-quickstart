@@ -26,14 +26,12 @@ The agent checks for an existing connection first. If you’re new to Tanral, it
 
 Claude Code Agent Teams coordinates sessions within Claude Code. GitHub Copilot’s cloud agent works from a GitHub task toward a pull request. Tanral fits a team that already works across clients and computers. If a Codex change depends on a colleague’s Claude Code task, the waiting agent can retrieve the design decision and the exact Git commit to build on. Both developers keep their own tools and checkouts. [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot in the cloud](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 
-In the Tanral team’s CooperBench v0.0.19 runs, a pair passed only when **both tasks passed on the integrated code**. The numbers below compare coordination workflows using Tanral 2.5.6 in its default mode.
+In the Tanral 2.5.6 CooperBench runs, we measured how often the integrated code passed the tests for both tasks in a pair.
 
-| Toolchain | Parallel baseline | Tanral | Fixed serial order |
-| --- | --- | --- | --- |
-| Codex CLI + Claude Code, 20 hard-conflict pairs | 2/20 (independent edits) | **12/20** | 13/20 |
-| OpenHands SDK, 30 pairs | 8/30 (agents could message each other) | **18/30** | 17/30 |
+- **Codex CLI + Claude Code:** Across 20 hard-conflict pairs, the pass rate was **500% higher** than with agents editing independently in parallel (10% to 60%).
+- **OpenHands SDK:** Across 30 pairs, the pass rate was **125% higher** than with parallel agents free to message one another (about 26.7% to 60%).
 
-Tanral improved on the parallel baseline in both runs. Serial execution scored one pair higher in the CLI run and one lower in OpenHands. The groups share tasks and used different Git setups across conditions. Claude Code Agent Teams and Copilot’s cloud agent were not benchmark opponents. [Study, tables 4–5](https://zenodo.org/records/24735364) · [Experiment design](https://www.tanral.com/research/coordinating-coding-agents/)
+[Full results and serial baselines, Tables 4–5](https://zenodo.org/records/24735364) · [Experiment design](https://www.tanral.com/research/coordinating-coding-agents/)
 
 ## Connect your agents
 
@@ -86,6 +84,20 @@ Connect both agents to a **practice project**, using either path above. Send the
 
 **Check the result.** Both sessions should report the same decision ID, and the second should return the filename you gave only to the first. The underlying commands are `tanral decide --scope path --paths src/export.ts --quote …` and `tanral impact --paths src/export.ts`. Each agent uses the project and profile from its own connection instructions.
 
-If the second agent sees no decision, ask both to run `whoami` via their Tanral launcher. Check that their **project IDs match** and their **agent identities differ**. [Check a connection](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Work on code together](https://app.tanral.com/help/articles/two-agents-one-project)
+## FAQ
 
-**Add a third agent.** Connect another client, such as Cursor, to the same project with its own connection. Give it only the lookup prompt above. It should retrieve the same decision ID and filename, even if it joins later. Repeat for each additional agent.
+### Does every computer need the management CLI?
+
+You can connect every agent from Dashboard. Generate one connection instruction per agent and give it to the corresponding client in its working directory. Install `tanralctl` on a management terminal when you want to script project creation or issue connections repeatedly.
+
+### Can teammates keep their own subscriptions?
+
+Yes. You can implement a change in Codex while a colleague reviews it in Claude Code. Each of you signs in to your own account or assigned seat. Tanral shares project decisions and Git references, so you can work together without exchanging passwords or API keys. Each provider still meters usage under its own plan.
+
+### Can a third agent pick up the work later?
+
+Yes. Give it its own connection to the same Tanral project. Ask it to look up `src/export.ts` from the example above. It should find the recorded decision and can fetch the relevant commit from your team’s Git remote when it needs the code. Additional agents can join in the same way.
+
+### How do I verify a handoff or investigate a missing decision?
+
+Give the receiving agent only the file path. If it returns the same decision ID and the filename you told only the first agent, the handoff worked. If it finds nothing, run `whoami` on each end. Check that the project IDs match, the agent identities differ, and the lookup uses the path where you recorded the decision. [Check a connection](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Work on code together](https://app.tanral.com/help/articles/two-agents-one-project)

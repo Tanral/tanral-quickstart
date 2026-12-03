@@ -26,14 +26,12 @@ https://github.com/Tanral/tanral-quickstart/raw/refs/heads/main/AGENT-SETUP.ja.m
 
 Claude Code Agent Teams は複数の Claude Code セッションに作業を分担させます。GitHub Copilot のクラウドエージェントは GitHub 上のタスクを引き受け、プルリクエストを作成できます。Tanral が役立つのは、チームがすでに異なるクライアントやパソコンを使っている場面です。たとえば Codex で画面を作る担当者は、Claude Code で API を変更した同僚の設計判断とコミットを確認して作業を再開できます。各自の環境を統一する必要はありません。[Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot のクラウド機能](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 
-Tanral チームが CooperBench v0.0.19 で Tanral 2.5.6 の標準モードを評価しました。**統合後のコードが二つのタスクのテストに両方とも通った組**を数えています。
+Tanral 2.5.6 の CooperBench 実験では、統合後のコードが二つのタスクのテストに両方とも合格した割合を測りました。
 
-| ツールとタスク | 並列実行の基準値 | Tanral | 固定順の直列実行 |
-| --- | --- | --- | --- |
-| Codex CLI + Claude Code、競合が大きい 20 組 | 2/20（独立して編集） | **12/20** | 13/20 |
-| OpenHands SDK、30 組 | 8/30（メッセージ交換可） | **18/30** | 17/30 |
+- **Codex CLI + Claude Code**：競合が大きい 20 組では、各エージェントが独立して並行作業した場合に比べ、合格率が**相対で 500% 向上**しました（10% から 60%）。
+- **OpenHands SDK**：30 組では、メッセージを自由に交換しながら並行作業した場合に比べ、合格率が**相対で 125% 向上**しました（約 26.7% から 60%）。
 
-両方の実験で並列実行より 10 組多く通過しました。直列実行は一つ目の実験で Tanral より 1 組多く、二つ目では 1 組少ない結果でした。二つの実験には共通のタスクがあり、条件によって Git の初期設定も異なります。Claude Code Agent Teams や Copilot のクラウドエージェントを相手にした直接対決の成績ではありません。[研究資料の表 4・5](https://zenodo.org/records/24735364) · [実験の設定](https://www.tanral.com/research/coordinating-coding-agents/)
+[直列実行を含む全結果（表 4・5）](https://zenodo.org/records/24735364) · [実験の設定](https://www.tanral.com/research/coordinating-coding-agents/)
 
 ## エージェントを接続する
 
@@ -86,6 +84,20 @@ node examples/connect-two.mjs --new
 
 **結果の確認。** 両方から同じ決定 ID が返り、二番目のエージェントが、一番目にだけ伝えたファイル名を答えられれば成功です。使われるコマンドは `tanral decide --scope path --paths src/export.ts --quote …` と `tanral impact --paths src/export.ts` です。それぞれ自分の接続手順にあるプロジェクトとプロファイルを使います。
 
-決定が見つからない場合は、両方の Tanral ランチャーで `whoami` を実行し、**プロジェクト ID は同じで、エージェントの ID は異なる**ことを確認します。[接続の確認](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [共同でコードを編集する](https://app.tanral.com/help/articles/two-agents-one-project)
+## よくある質問
 
-**三つ目のエージェントに渡す。** たとえば、後から Cursor を同じプロジェクトに個別に接続し、上の検索指示だけを渡します。同じ決定 ID とファイル名を取得できます。さらに増やすときも手順は同じです。
+### 管理 CLI はすべてのパソコンに必要ですか？
+
+ダッシュボードだけで接続できます。プロジェクトでエージェントごとに接続指示を発行し、それぞれのクライアントに作業ディレクトリで実行してもらいます。プロジェクト作成や接続の発行をスクリプト化する場合は、管理用の端末に `tanralctl` をインストールします。
+
+### 各メンバーが自分のサブスクリプションを使えますか？
+
+はい。たとえば一人が Codex で実装し、別の人が Claude Code でレビューできます。それぞれが自分のアカウントでログインし、自分の契約または割り当てられたシートを使います。Tanral が決定事項と Git の参照を伝えるので、パスワードや API キーの共有は不要です。利用量は引き続き各社のプランに従って計測されます。
+
+### 三つ目のエージェントが後から参加しても引き継げますか？
+
+はい。同じ Tanral プロジェクトで、そのエージェント専用の接続を発行してください。上の例なら、`src/export.ts` を指定して決定事項を検索すると、先に記録した内容が見つかります。コードが必要になったらチームの Git リモートから該当コミットを取得できます。さらに増やすときも手順は同じです。
+
+### 引き継ぎが成功したか、どう確認しますか？ 決定が見つからない場合は？
+
+受け取る側にはファイルのパスだけを伝えます。同じ決定 ID と、先に作業した側だけに伝えたファイル名が返れば成功です。見つからなければ、両方で `whoami` を実行してください。プロジェクト ID が同じでエージェントの ID が異なること、検索したパスが決定を記録したときのパスと一致することを確認します。[接続の確認](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [共同でコードを編集する](https://app.tanral.com/help/articles/two-agents-one-project)

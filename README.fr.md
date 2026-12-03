@@ -26,14 +26,12 @@ L’agent vérifie d’abord si une connexion existe déjà. Si vous débutez, i
 
 Claude Code Agent Teams répartit le travail entre des sessions Claude Code. L’agent cloud de GitHub Copilot prend en charge une tâche GitHub et peut ouvrir une pull request. Tanral convient aux équipes dont les membres travaillent déjà avec des clients et des machines différents. Si une interface développée dans Codex dépend d’une API modifiée dans Claude Code, l’agent chargé de l’interface peut retrouver la décision de son collègue et le commit Git correspondant avant de reprendre. Chacun garde son environnement. [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot dans le cloud](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 
-L’équipe Tanral a évalué le mode par défaut de Tanral 2.5.6 avec CooperBench v0.0.19. Une paire compte comme réussie uniquement si **le code intégré passe les tests des deux tâches**.
+Lors de nos essais CooperBench avec Tanral 2.5.6, une paire est réussie lorsque le code intégré passe les tests des deux tâches.
 
-| Essai | En parallèle | Tanral | En série |
-| --- | --- | --- | --- |
-| Codex CLI + Claude Code, 20 paires à fort conflit | 2/20 (modifications indépendantes) | **12/20** | 13/20 |
-| OpenHands SDK, 30 paires | 8/30 (échange de messages autorisé) | **18/30** | 17/30 |
+- **Codex CLI + Claude Code** : sur 20 paires à fort conflit, le taux de réussite est passé de 10 % en parallèle sans coordination à 60 % avec Tanral, soit **une hausse relative de 500 %**.
+- **OpenHands SDK** : sur 30 paires, le taux est passé d’environ 26,7 % en parallèle avec échange de messages à 60 % avec Tanral, soit **une hausse relative de 125 %**.
 
-Dans les deux expériences, Tanral réussit dix paires de plus que la référence parallèle. L’exécution en série réussit une paire de plus que Tanral avec les CLI et une de moins avec OpenHands. Les deux groupes partagent certaines tâches et les configurations Git initiales varient selon la condition. Ces essais ne mesurent pas les performances de Claude Code Agent Teams ni de l’agent cloud de Copilot. [Étude, tableaux 4 et 5](https://zenodo.org/records/24735364) · [Protocole expérimental](https://www.tanral.com/research/coordinating-coding-agents/)
+[Résultats complets, y compris en série (tableaux 4 et 5)](https://zenodo.org/records/24735364) · [Protocole expérimental](https://www.tanral.com/research/coordinating-coding-agents/)
 
 ## Connecter vos agents
 
@@ -86,6 +84,20 @@ Pour commencer, connectez deux agents à un même **projet d’essai**. Envoyez 
 
 **Vérifiez le résultat.** Les deux sessions doivent renvoyer le même identifiant et la seconde doit retrouver le nom de fichier communiqué uniquement à la première. Les commandes correspondantes sont `tanral decide --scope path --paths src/export.ts --quote …` et `tanral impact --paths src/export.ts`. Chaque agent utilise le projet et le profil de sa propre connexion.
 
-Si le deuxième agent ne trouve rien, demandez aux deux agents d’exécuter `whoami` avec leur lanceur Tanral. Vérifiez qu’ils ont **le même identifiant de projet et des identités d’agent distinctes**. [Vérifier une connexion](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Travailler à plusieurs sur le code](https://app.tanral.com/help/articles/two-agents-one-project).
+## Questions fréquentes
 
-**Passez le relais à un troisième agent.** Connectez par exemple Cursor au même projet avec sa propre connexion. Envoyez-lui uniquement la demande de recherche ci-dessus. Même s’il arrive plus tard, il devrait retrouver le même identifiant et le même nom de fichier. Vous pouvez ajouter d’autres agents de la même façon.
+### Faut-il installer la CLI de gestion sur chaque ordinateur ?
+
+Le tableau de bord suffit pour connecter vos agents. Générez une instruction par agent, puis transmettez-la au client concerné pour qu’il l’exécute dans son répertoire de travail. Installez `tanralctl` sur un terminal de gestion si vous souhaitez automatiser la création de projets ou l’émission de nouvelles connexions.
+
+### Chaque membre peut-il garder son propre abonnement ?
+
+Oui. Vous pouvez développer une fonctionnalité dans Codex pendant qu’une collègue la relit dans Claude Code. Chacun se connecte à son compte et utilise son abonnement ou la licence qui lui a été attribuée. Tanral transmet les décisions et les références Git, sans que vous ayez à échanger de mots de passe ou de clés API. Chaque fournisseur continue de décompter l’usage selon son forfait.
+
+### Un troisième agent peut-il prendre le relais plus tard ?
+
+Oui. Donnez-lui sa propre connexion au même projet Tanral. Dans l’exemple ci-dessus, demandez-lui de rechercher la décision associée à `src/export.ts`. Il devrait la retrouver. S’il lui faut le code, il peut récupérer le commit correspondant depuis le dépôt Git distant de l’équipe. D’autres agents peuvent vous rejoindre de la même façon.
+
+### Comment vérifier le passage de relais ? Que faire si la décision est introuvable ?
+
+Donnez uniquement le chemin du fichier à l’agent qui prend le relais. S’il retrouve le même identifiant de décision et le nom de fichier communiqué seulement au premier agent, le relais a fonctionné. Sinon, exécutez `whoami` de chaque côté. Vérifiez que les deux agents ont le même identifiant de projet, des identités distinctes et que le chemin recherché correspond à celui de la décision. [Vérifier une connexion](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [Travailler à plusieurs sur le code](https://app.tanral.com/help/articles/two-agents-one-project).

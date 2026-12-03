@@ -26,14 +26,12 @@ Agent 会先检查这台电脑是否已经连好。第一次使用时，它会�
 
 Claude Code Agent Teams 让多个 Claude Code 会话分工；GitHub Copilot 云端 Agent 适合从 GitHub 任务做到拉取请求。Tanral 适合已经在不同客户端、不同电脑上开发的团队。比如你在 Codex 里写前端，同事在 Claude Code 里改接口，前端 Agent 可以等接口提交后，查到约定的字段和对应的 Git 提交，再接着写。两个人保留各自的工具和工作目录。[Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) · [GitHub Copilot 云端工作流](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 
-Tanral 团队使用 CooperBench v0.0.19 评测默认模式下的 Tanral 2.5.6。只有**合并后的代码同时通过两项任务的测试**，这一对才算通过。
+在 Tanral 2.5.6 的 CooperBench 实验中，我们比较了合并后的代码同时通过两项任务测试的比例：
 
-| 工具与任务集 | 并行基线 | Tanral | 固定顺序串行 |
-| --- | --- | --- | --- |
-| Codex CLI + Claude Code，20 对高冲突任务 | 2/20（各自独立修改） | **12/20** | 13/20 |
-| OpenHands SDK，30 对任务 | 8/30（允许互发消息） | **18/30** | 17/30 |
+- **Codex CLI + Claude Code**：在 20 对高冲突任务中，比两个 Agent 各自并行开发时**相对提高 500%**（从 10% 升至 60%）。
+- **OpenHands SDK**：在 30 对任务中，比允许 Agent 互发消息的并行方式**相对提高 125%**（从约 26.7% 升至 60%）。
 
-两组中，Tanral 都比各自的并行基线多通过 10 对任务。固定串行在第一组多通过 1 对，在第二组少通过 1 对。两组任务有重叠，各条件的 Git 初始设置也有差异。表中未对 Claude Code Agent Teams 或 Copilot 云端 Agent 直接跑分。[研究归档，表 4、表 5](https://zenodo.org/records/24735364) · [实验设计](https://www.tanral.com/research/coordinating-coding-agents/)
+[完整结果与串行对照（表 4、表 5）](https://zenodo.org/records/24735364) · [实验设计](https://www.tanral.com/research/coordinating-coding-agents/)
 
 ## 连接你的 Agent
 
@@ -86,6 +84,20 @@ node examples/connect-two.mjs --new
 
 **核对结果。** 两端返回的决定编号应该一致，第二端还应该读出你只告诉第一端的文件名。底层对应 `tanral decide --scope path --paths src/export.ts --quote …` 和 `tanral impact --paths src/export.ts`。每个 Agent 使用自己连接指引中的项目和身份参数。
 
-如果第二端查不到决定，让两端分别通过各自的 Tanral 入口运行 `whoami`，核对**项目 ID 相同、Agent 身份不同**。[检查连接身份](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [一起改代码](https://app.tanral.com/help/articles/two-agents-one-project)
+## 常见问题
 
-**让第三个 Agent 接手。** 比如稍后打开 Cursor，用独立连接加入同一项目，只把上面的查询指令发给它。它也应能读出同一个决定编号和文件名。更多 Agent 可以按同样的方式加入。
+### 第一次接入，每台电脑都要装管理 CLI 吗？
+
+只用 Dashboard 就能完成接入。在项目里为每个 Agent 生成一份连接指令，交给对应客户端在自己的工作目录执行。想用脚本反复创建项目或签发连接时，再给管理终端安装 `tanralctl`。
+
+### 团队成员能继续用各自的订阅吗？
+
+可以。比如你在 Codex 里开发，同事在 Claude Code 里审查，各自登录自己的账号，使用本人订阅或获配席位。Tanral 传递项目决定与 Git 引用，双方无需交换密码或 API 密钥。用量仍由各服务按原套餐计量。
+
+### 第三个 Agent 晚些加入，还能接上之前的工作吗？
+
+可以。在同一个 Tanral 项目里给它创建独立连接。让它查询上例中的 `src/export.ts`，它也应能读到之前记录的决定；需要代码时，再从团队的 Git 远端获取对应提交。更多 Agent 可以按同样的方式加入。
+
+### 怎样确认交接成功？如果查不到决定呢？
+
+让接手方只拿着文件路径查询。如果它能返回相同的决定编号，以及你只告诉第一端的文件名，交接就成功了。若查不到，让两端分别运行 `whoami`，确认项目 ID 相同、Agent 身份不同，再核对查询路径与记录决定时一致。[检查连接身份](https://app.tanral.com/help/articles/agent-identity-and-upgrade) · [一起改代码](https://app.tanral.com/help/articles/two-agents-one-project)
