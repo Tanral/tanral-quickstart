@@ -2,7 +2,7 @@
 
 # Tanral
 
-[![Tanral en préversion publique](https://img.shields.io/badge/Tanral-public%20preview-D6A62F)](https://app.tanral.com/login) ![Guide de démarrage en 4 langues](https://img.shields.io/badge/quickstart-4%20languages-blue) [![DOI de l’étude : 10.5281/zenodo.24735364](https://zenodo.org/badge/DOI/10.5281/zenodo.24735364.svg)](https://zenodo.org/records/24735364)
+[![Tanral en préversion publique](https://img.shields.io/badge/Tanral-public%20preview-2E7D32)](https://app.tanral.com/login) ![Guide de démarrage en 4 langues](https://img.shields.io/badge/quickstart-4%20languages-blue) [![DOI de l’étude : 10.5281/zenodo.24735364](https://zenodo.org/badge/DOI/10.5281/zenodo.24735364.svg)](https://zenodo.org/records/24735364)
 
 **Prenez une décision dans Codex et retrouvez-la dans Claude Code, même sur un autre ordinateur.** Chaque agent garde son client et son répertoire de travail. Si deux modifications prévues se recoupent, un agent peut attendre le commit de l’autre avant de reprendre. Tanral transmet les décisions et les références de commits. Le code transite par votre dépôt Git distant habituel.
 
